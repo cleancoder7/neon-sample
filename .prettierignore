@@ -1,0 +1,21 @@
+# Build outputs
+.next/
+dist/
+hydrate/
+loader/
+www/
+build/
+
+# Generated files — edited by Stencil, not by hand
+packages/neon-components/src/components.d.ts
+packages/neon-react/src/generated/components.ts
+packages/neon-react/src/generated/components.server.ts
+
+# Lockfiles and manifests
+pnpm-lock.yaml
+*.lock
+
+# Misc
+node_modules/
+.turbo/
+coverage/

@@ -1,15 +1,8 @@
-import {
-  NeonButton,
-  NeonCard,
-  NeonPill,
-  NeonPizza,
-  NeonSectionHeading,
-  NeonStat,
-} from "@repo/neon-react/server";
-import Link from "next/link";
-import styles from "./page.module.css";
+import { NeonButton, NeonCard, NeonPill, NeonPizza, NeonSectionHeading, NeonStat } from '@repo/neon-react/server';
+import Link from 'next/link';
+import styles from './page.module.css';
 
-export const metadata = { title: "Pizzalio | React design system" };
+export const metadata = { title: 'Pizzalio | React design system' };
 
 export default function DesignSystemPage() {
   return (
@@ -21,9 +14,8 @@ export default function DesignSystemPage() {
       <section className={styles.intro}>
         <NeonSectionHeading eyebrow="Generated React API" heading="Design system" accent="kit" />
         <p>
-          These are typed React bindings generated from the framework-neutral
-          Stencil source package. This page is server-rendered through the
-          same React API consumed by the application.
+          These are typed React bindings generated from the framework-neutral Stencil source package. This page is
+          server-rendered through the same React API consumed by the application.
         </p>
       </section>
       <section className={styles.grid}>

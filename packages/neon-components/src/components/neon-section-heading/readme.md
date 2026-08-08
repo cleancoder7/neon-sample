@@ -1,7 +1,5 @@
 # neon-section-heading
 
-
-
 <!-- Auto Generated Below -->
 
 

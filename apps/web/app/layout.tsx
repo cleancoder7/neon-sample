@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Pizzalio | Stencil rendering lab",
-  description: "The same Stencil design system rendered on the server and in the browser.",
+  title: 'Pizzalio | Stencil rendering lab',
+  description: 'The same Stencil design system rendered on the server and in the browser.',
 };
 
 export default function RootLayout({

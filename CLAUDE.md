@@ -45,6 +45,7 @@ npm run generate       # stencil generate (scaffold a new component)
 ```
 
 Vitest is split into two projects (`vitest.config.ts`), each with a distinct file-naming convention:
+
 - `*.unit.test.{ts,tsx}` — logic-only tests run under the `stencil` test environment (e.g. `src/utils/utils.unit.test.ts`).
 - `*.cmp.test.{ts,tsx}` — real-browser component tests via Playwright/Chromium, headless (e.g. `src/components/my-component/my-component.cmp.test.tsx`).
 

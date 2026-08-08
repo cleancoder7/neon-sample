@@ -6,12 +6,12 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "react-server": "./src/generated/components.server.web.ts",
-      "default": "./src/generated/components.web.ts"
+      "react-server": "./src/server.ts",
+      "default": "./src/client.ts"
     },
-    "./client": "./src/generated/components.web.ts",
+    "./client": "./src/client.ts",
     "./client/*": "./src/generated/*.ts",
-    "./server": "./src/generated/components.server.web.ts",
+    "./server": "./src/server.ts",
     "./server/*": "./src/generated/*.server.ts"
   },
   "peerDependencies": {
@@ -23,8 +23,13 @@
     "neon-components": "workspace:*"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "eslint": "^9.0.0",
     "typescript": "5.9.2"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
   }
 }
