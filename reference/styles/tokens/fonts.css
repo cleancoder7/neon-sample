@@ -1,0 +1,8 @@
+/* Pizzalio webfonts — Google Fonts substitutions. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&family=Yellowtail&family=DM+Mono:wght@400;500&display=swap");
+:root{
+  --font-display:"Archivo","Archivo Black",system-ui,sans-serif;
+  --font-body:"Nunito Sans",system-ui,sans-serif;
+  --font-script:"Yellowtail","Brush Script MT",cursive;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+}

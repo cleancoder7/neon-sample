@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzalio — Hero T Layout</title>
+<link rel="stylesheet" href="styles/styles.css">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/hero-t.css">
+</head>
+<body>
+
+<div style="position:relative;">
+
+  <!-- Header -->
+  <div class="pz-header">
+    <div class="pz-header-inner">
+      <span class="pz-wordmark" style="font-size:26px;">Pizzalio</span>
+      <nav class="pz-nav">
+        <a href="index.html" class="pz-eyebrow pz-nav-link">ORIGINAL HERO</a>
+        <a href="#builder" class="pz-eyebrow pz-nav-link">BUILDER</a>
+        <button class="pz-btn pz-btn--secondary pz-btn--sm" onclick="window.location='index.html#builder'">ORDER NOW</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- T-style Hero -->
+  <section class="pz-hero-t" aria-label="Hero">
+
+    <div class="pz-hero-t__blob pz-hero-t__blob--a pz-parallax" data-rate="0.12"></div>
+    <div class="pz-hero-t__blob pz-hero-t__blob--b pz-parallax" data-rate="0.28"></div>
+    <div class="pz-hero-t__blob pz-hero-t__blob--c pz-parallax" data-rate="0.16"></div>
+
+    <!-- Crossbar: full-width headline -->
+    <div class="pz-hero-t__bar">
+      <div class="pz-eyebrow pz-hero-t__eyebrow" data-reveal style="color:var(--tomato-700);">FRESH OUT THE OVEN · VIA ROMA 14</div>
+      <h1 data-reveal class="pz-hero-t__title">
+        <span class="pz-hero-t__title-line">BUILD THE PIZZA</span>
+        <span class="pz-hero-t__title-line">YOU WANT <span class="pz-script pz-hero-t__script">hot</span></span>
+      </h1>
+    </div>
+
+    <!-- Stem: centered column -->
+    <div class="pz-hero-t__stem">
+      <p data-reveal class="pz-hero-t__text">Seventy-two hour dough, twelve hours of sauce. You pick what goes on top, we fire it at 480°C for ninety seconds.</p>
+
+      <div data-reveal class="pz-hero-t__actions">
+        <button class="pz-btn pz-btn--primary pz-btn--lg" onclick="window.location='index.html#builder'">START BUILDING</button>
+        <button class="pz-btn pz-btn--outline pz-btn--lg" onclick="window.location='index.html#combos'">SEE HOUSE PIES</button>
+      </div>
+
+      <div class="pz-hero-t__art">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="assets/pizza-top-420.webp 420w, assets/pizza-top-760.webp 760w, assets/pizza-top.webp 1060w"
+            sizes="(max-width: 720px) 88vw, min(68vw, 440px)"
+          />
+          <img
+            src="assets/pizza-top-760.webp"
+            alt="Wood-fired pepperoni pizza from above"
+            class="pz-hero-t__pizza"
+            id="hero-t-pizza"
+            width="1060"
+            height="1060"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="pz-hero-t__ing pz-hero-t__ing--a pz-parallax" id="hero-t-ing-a" data-rate="0.38"></div>
+        <div class="pz-hero-t__ing pz-hero-t__ing--b pz-parallax" id="hero-t-ing-b" data-rate="0.26"></div>
+        <div class="pz-hero-t__ing pz-hero-t__ing--c pz-parallax" id="hero-t-ing-c" data-rate="0.18"></div>
+        <div class="pz-hero-t__ing pz-hero-t__ing--d pz-parallax" id="hero-t-ing-d" data-rate="0.48"></div>
+      </div>
+
+      <div data-reveal class="pz-hero-t__stats">
+        <div class="pz-hero-t__stat">
+          <div class="pz-stat-num">21</div>
+          <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">TOPPINGS</div>
+        </div>
+        <div class="pz-hero-t__stat">
+          <div class="pz-stat-num">90s</div>
+          <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">IN THE OVEN</div>
+        </div>
+        <div class="pz-hero-t__stat">
+          <div class="pz-stat-num">4km</div>
+          <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">WE DELIVER</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pz-hero-t__foot">
+      <div class="pz-eyebrow" style="color:var(--text-faint);">SCROLL TO BUILD</div>
+      <div class="pz-eyebrow" style="color:var(--text-faint);">OPEN 12:00 — 23:00</div>
+    </div>
+  </section>
+
+  <!-- Marquee preview strip -->
+  <div class="pz-marquee-strip" data-header-dark style="position:relative;z-index:3;">
+    <div class="pz-marquee-track">
+      <div class="pz-marquee-row">
+        <span class="pz-marquee-word">72 HOUR DOUGH</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">480°C OVEN</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">90 SECONDS</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">21 TOPPINGS</span><span class="pz-marquee-dot"></span>
+      </div>
+      <div class="pz-marquee-row">
+        <span class="pz-marquee-word">72 HOUR DOUGH</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">480°C OVEN</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">90 SECONDS</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">21 TOPPINGS</span><span class="pz-marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/hero-t.js"></script>
+
+</body>
+</html>

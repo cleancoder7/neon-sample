@@ -1,0 +1,123 @@
+/* Small component layer standing in for the Pizzalio design-system React
+   components (Button, Card, Input, Wordmark, pill) — same visual language,
+   plain CSS classes + :hover/:active instead of JS state. */
+
+/* ---------- Wordmark ---------- */
+.pz-wordmark{
+  display:inline-flex;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-stretch:88%;
+  letter-spacing:-0.02em;
+  text-transform:uppercase;
+  color:var(--accent-primary);
+  line-height:0.86;
+  transition:color var(--dur-base) var(--ease-out);
+}
+
+/* ---------- Button ---------- */
+.pz-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:2px solid transparent;
+  border-radius:var(--radius-pill);
+  font-family:var(--font-body);
+  font-weight:var(--weight-label);
+  letter-spacing:var(--tracking-label);
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out),
+             transform var(--dur-base) var(--ease-pop),
+             box-shadow var(--dur-base) var(--ease-out);
+}
+.pz-btn:active{ transform:scale(var(--scale-press)); box-shadow:var(--shadow-press); }
+.pz-btn:disabled{ opacity:.42; cursor:not-allowed; }
+.pz-btn--full{ display:flex; width:100%; }
+
+.pz-btn--sm{ padding:9px 18px; font-size:var(--text-label); gap:6px; }
+.pz-btn--md{ padding:13px 26px; font-size:var(--text-body-sm); gap:8px; }
+.pz-btn--lg{ padding:17px 34px; font-size:var(--text-body-md); gap:10px; }
+
+.pz-btn--primary{ background:var(--accent-primary); color:var(--text-on-invert); }
+.pz-btn--primary:hover:not(:disabled){ background:var(--accent-primary-hover); box-shadow:var(--shadow-brand); transform:translateY(var(--lift-hover)); }
+
+.pz-btn--secondary{ background:var(--accent-secondary); color:#FFFFFF; }
+.pz-btn--secondary:hover:not(:disabled){ background:var(--accent-secondary-hover); box-shadow:var(--shadow-pink); transform:translateY(var(--lift-hover)); }
+
+.pz-btn--cream{ background:var(--cream-050); color:var(--accent-primary); }
+.pz-btn--cream:hover:not(:disabled){ background:#FFFFFF; box-shadow:var(--shadow-sm); transform:translateY(var(--lift-hover)); }
+
+.pz-btn--outline{ background:transparent; color:var(--accent-primary); border-color:var(--accent-primary); }
+.pz-btn--outline:hover:not(:disabled){ background:var(--peach-100); transform:translateY(var(--lift-hover)); }
+
+.pz-btn--ghost{ background:transparent; color:var(--text-body); }
+.pz-btn--ghost:hover:not(:disabled){ background:var(--surface-inset); transform:translateY(var(--lift-hover)); }
+
+/* ---------- Card ---------- */
+.pz-card{ overflow:hidden; transition:transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+.pz-card--white{ background:var(--surface-card); color:var(--text-body); }
+.pz-card--peach{ background:var(--surface-card-warm); color:var(--text-body); }
+.pz-card--pink{ background:var(--surface-card-pink); color:var(--text-body); }
+
+.pz-card--radius-lg{ border-radius:var(--radius-lg); }
+.pz-card--radius-xl{ border-radius:var(--radius-xl); }
+.pz-card--radius-2xl{ border-radius:var(--radius-2xl); }
+
+.pz-card--pad-md{ padding:var(--card-pad); }
+.pz-card--pad-lg{ padding:var(--card-pad-lg); }
+
+.pz-card--elev-xs{ box-shadow:var(--shadow-xs); }
+.pz-card--elev-sm{ box-shadow:var(--shadow-sm); }
+
+.pz-card--hover-lift{ cursor:pointer; }
+.pz-card--hover-lift:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+
+/* ---------- Pill selector (size / crust / tab / mode toggles) ---------- */
+.pz-pill{
+  font-family:var(--font-body);
+  font-weight:800;
+  font-size:var(--text-label);
+  letter-spacing:var(--tracking-label);
+  text-transform:uppercase;
+  border:1px solid var(--border-hairline);
+  background:var(--surface-card);
+  color:var(--char-800);
+  padding:11px 16px;
+  border-radius:var(--radius-pill);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.pz-pill.is-active{
+  border-color:var(--accent-primary);
+  background:var(--accent-primary);
+  color:var(--text-on-invert);
+}
+
+/* ---------- Input ---------- */
+.pz-field{ display:flex; flex-direction:column; gap:7px; }
+.pz-field-label{
+  font-family:var(--font-body);
+  font-weight:var(--weight-label);
+  font-size:var(--text-label);
+  letter-spacing:var(--tracking-label);
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+.pz-input{
+  width:100%;
+  box-sizing:border-box;
+  padding:14px 18px;
+  font-family:var(--font-body);
+  font-size:var(--text-body-md);
+  color:var(--text-body);
+  background:var(--cream-050);
+  border:1.5px solid var(--border-hairline);
+  border-radius:var(--radius-pill);
+  outline:none;
+  transition:border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.pz-input:focus{ border-color:var(--accent-secondary); box-shadow:var(--focus-ring); }

@@ -1,0 +1,70 @@
+:root{
+  /* --- Base palette: Pizzalio "sunny oven" --- */
+  --tomato-900:#8F1B00;
+  --tomato-700:#C42B05;
+  --tomato-500:#EE3B0C;   /* core brand red-orange */
+  --tomato-300:#FF6B39;
+  --flame-500:#FF5C24;
+  --flame-300:#FF8A5B;
+  --peach-300:#FFC79E;
+  --peach-200:#FFD9BC;
+  --peach-100:#FFE9D6;
+  --blossom-500:#F2679B;  /* core brand pink */
+  --blossom-400:#F98CB1;
+  --blossom-200:#FBC9D9;
+  --blossom-100:#FDE3EA;
+  --sun-400:#FFB43D;
+  --sun-200:#FFD98C;
+  --basil-600:#3F6B33;
+  --basil-400:#6E9E52;
+
+  /* Neutrals — warm, never grey-blue */
+  --cream-050:#FFFBF4;
+  --cream-100:#FDF4E7;
+  --cream-200:#F8EAD8;
+  --clay-300:#E4CDB8;
+  --clay-500:#B79A88;
+  --char-700:#6A4B41;
+  --char-800:#4A322B;
+  --char-900:#2E1D19;
+
+  /* --- Semantic aliases --- */
+  --bg-page:var(--cream-100);
+  --bg-page-alt:var(--cream-050);
+  --surface-card:#FFFFFF;
+  --surface-card-warm:var(--peach-100);
+  --surface-card-pink:var(--blossom-100);
+  --surface-inset:var(--cream-200);
+  --surface-invert:var(--tomato-500);
+  --surface-dark:var(--char-900);
+
+  --text-heading:var(--tomato-500);
+  --text-body:var(--char-800);
+  --text-muted:var(--char-700);
+  --text-faint:var(--clay-500);
+  --text-on-invert:var(--cream-050);
+  --text-link:var(--tomato-700);
+  --text-link-hover:var(--blossom-500);
+
+  --accent-primary:var(--tomato-500);
+  --accent-primary-hover:var(--tomato-700);
+  --accent-primary-press:var(--tomato-900);
+  --accent-secondary:var(--blossom-500);
+  --accent-secondary-hover:#E4548A;
+  --accent-tertiary:var(--sun-400);
+
+  --border-hairline:#F0DCC6;
+  --border-strong:var(--clay-300);
+  --border-invert:rgba(255,251,244,.35);
+
+  --state-success:var(--basil-600);
+  --state-success-bg:#EAF2E3;
+  --state-warning:var(--sun-400);
+  --state-warning-bg:#FFF2DA;
+  --state-danger:var(--tomato-700);
+  --state-danger-bg:#FDE3DB;
+  --state-info:var(--blossom-500);
+  --state-info-bg:var(--blossom-100);
+
+  --focus-ring:0 0 0 3px rgba(242,103,155,.45);
+}

@@ -1,0 +1,243 @@
+/* T-style hero — full-width headline bar + centered vertical stem */
+
+.pz-hero-t{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+  isolation:isolate;
+}
+
+/* ---------- Crossbar (top of T) ---------- */
+.pz-hero-t__bar{
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  width:100%;
+  max-width:1920px;
+  margin:0 auto;
+  padding:clamp(72px,12vh,160px) clamp(24px,5vw,72px) 0;
+  text-align:center;
+}
+
+.pz-hero-t__eyebrow{
+  display:inline-block;
+  margin-bottom:clamp(8px,1.4vh,18px);
+}
+
+.pz-hero-t__title{
+  font-size:clamp(42px,min(10vw,13vh),180px);
+  margin:0;
+  line-height:0.92;
+  letter-spacing:-0.02em;
+}
+
+.pz-hero-t__title-line{
+  display:block;
+}
+
+.pz-hero-t__script{
+  font-size:clamp(42px,min(10vw,13vh),180px);
+  display:inline-block;
+  line-height:0.7;
+  margin:0 0 -0.06em;
+}
+
+/* ---------- Stem (vertical column) ---------- */
+.pz-hero-t__stem{
+  position:relative;
+  z-index:2;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  padding:clamp(16px,2.8vh,36px) clamp(24px,5vw,48px) 0;
+  min-height:0;
+  text-align:center;
+}
+
+.pz-hero-t__text{
+  font-family:var(--font-body);
+  font-size:var(--text-body-lg);
+  line-height:var(--leading-body);
+  color:var(--text-muted);
+  max-width:38ch;
+  margin:0 0 clamp(18px,3vh,32px);
+}
+
+.pz-hero-t__actions{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.pz-hero-t__stats{
+  display:flex;
+  gap:clamp(20px,4vw,52px);
+  margin-top:clamp(16px,2.8vh,36px);
+  justify-content:center;
+  flex-wrap:wrap;
+  flex:0 0 auto;
+}
+
+.pz-hero-t__stat{
+  text-align:center;
+}
+
+/* ---------- Art (pizza directly below CTAs) ---------- */
+.pz-hero-t__art{
+  position:relative;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  margin-top:clamp(20px,3.2vh,40px);
+  pointer-events:none;
+}
+
+.pz-hero-t__pizza{
+  position:relative;
+  z-index:1;
+  width:min(68vw,38vh,440px);
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 28px 48px rgba(74,50,43,.3));
+  will-change:transform;
+}
+
+.pz-hero-t__ing{
+  position:absolute;
+  pointer-events:none;
+  will-change:transform;
+}
+
+.pz-hero-t__ing--a{
+  left:50%;
+  top:12%;
+  width:clamp(44px,4.8vw,72px);
+  height:clamp(44px,4.8vw,72px);
+  margin-left:calc(-1 * min(32vw,22vh,220px));
+  border-radius:50%;
+  background:var(--tomato-700);
+  box-shadow:var(--shadow-md);
+}
+
+.pz-hero-t__ing--b{
+  right:50%;
+  top:4%;
+  width:clamp(36px,3.8vw,58px);
+  height:clamp(36px,3.8vw,58px);
+  margin-right:calc(-1 * min(30vw,20vh,200px));
+  border-radius:0 68% 0 68%;
+  background:var(--basil-600);
+}
+
+.pz-hero-t__ing--c{
+  left:50%;
+  bottom:18%;
+  width:clamp(32px,3.2vw,50px);
+  height:clamp(32px,3.2vw,50px);
+  margin-left:calc(-1 * min(24vw,18vh,180px));
+  border-radius:50%;
+  border:5px solid var(--blossom-400);
+}
+
+.pz-hero-t__ing--d{
+  right:50%;
+  bottom:22%;
+  width:clamp(24px,2.4vw,38px);
+  height:clamp(24px,2.4vw,38px);
+  margin-right:calc(-1 * min(26vw,19vh,190px));
+  border-radius:50%;
+  background:var(--char-900);
+}
+
+/* ---------- Footer strip ---------- */
+.pz-hero-t__foot{
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  width:100%;
+  max-width:1920px;
+  margin:0 auto;
+  padding:0 clamp(24px,5vw,72px) clamp(10px,2vh,28px);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+}
+
+/* ---------- Decorative blobs ---------- */
+.pz-hero-t__blob{
+  position:absolute;
+  pointer-events:none;
+  z-index:0;
+  will-change:transform;
+}
+
+.pz-hero-t__blob--a{
+  left:50%;
+  top:-12vh;
+  width:min(120vw,1400px);
+  height:min(52vh,520px);
+  margin-left:calc(-1 * min(60vw,700px));
+  background:var(--peach-100);
+  border-radius:var(--radius-blob);
+  opacity:0.85;
+}
+
+.pz-hero-t__blob--b{
+  left:-8vw;
+  bottom:8vh;
+  width:22vw;
+  height:22vw;
+  background:var(--blossom-100);
+  border-radius:50%;
+}
+
+.pz-hero-t__blob--c{
+  right:-6vw;
+  top:42vh;
+  width:18vw;
+  height:18vw;
+  background:var(--sun-200);
+  border-radius:50%;
+  opacity:0.55;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:720px){
+  .pz-hero-t__bar{
+    padding-top:clamp(64px,10vh,100px);
+    text-align:left;
+  }
+
+  .pz-hero-t__stem{
+    align-items:flex-start;
+    text-align:left;
+    max-width:100%;
+  }
+
+  .pz-hero-t__actions,
+  .pz-hero-t__stats{
+    justify-content:flex-start;
+  }
+
+  .pz-hero-t__pizza{
+    width:min(88vw,380px);
+  }
+
+  .pz-hero-t__ing--a{ margin-left:-42vw; }
+  .pz-hero-t__ing--b{ margin-right:-40vw; }
+  .pz-hero-t__ing--c{ margin-left:-36vw; }
+  .pz-hero-t__ing--d{ margin-right:-38vw; }
+}

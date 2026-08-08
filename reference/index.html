@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzalio — Build the Pizza You Want</title>
+<link rel="stylesheet" href="styles/styles.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+
+<div style="position:relative;">
+
+  <!-- ===================== HEADER ===================== -->
+  <div class="pz-header">
+    <div class="pz-header-inner">
+      <span class="pz-wordmark" style="font-size:26px;">Pizzalio</span>
+      <nav class="pz-nav">
+        <a href="#builder" class="pz-eyebrow pz-nav-link">BUILDER</a>
+        <a href="#how" class="pz-eyebrow pz-nav-link">HOW IT WORKS</a>
+        <a href="#combos" class="pz-eyebrow pz-nav-link">HOUSE PIES</a>
+        <button class="pz-btn pz-btn--secondary pz-btn--sm" data-scroll="builder">ORDER NOW</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="pz-hero">
+    <div class="pz-parallax" id="blob-a" data-rate="0.18" style="left:-180px;top:-140px;width:46vw;height:46vw;background:var(--peach-100);border-radius:var(--radius-blob);"></div>
+    <div class="pz-parallax" id="blob-b" data-rate="0.34" style="right:-140px;top:56vh;width:26vw;height:26vw;background:var(--blossom-100);border-radius:50%;"></div>
+    <div class="pz-parallax" id="disc" data-rate="0.1" style="right:calc(-100vh + 46vw);top:0;width:100vh;height:100vh;background:var(--sun-200);border-radius:50%;opacity:.5;"></div>
+
+    <div class="pz-hero-grid">
+      <div class="pz-hero-copy">
+        <div class="pz-eyebrow" data-reveal style="color:var(--tomato-700);">FRESH OUT THE OVEN · VIA ROMA 14</div>
+        <h1 data-reveal class="pz-hero-title">BUILD THE<br />PIZZA YOU<br /><span style="white-space:nowrap;">WANT <span class="pz-script pz-hero-script">hot</span></span></h1>
+        <p data-reveal class="pz-hero-text">Seventy-two hour dough, twelve hours of sauce. You pick what goes on top, we fire it at 480°C for ninety seconds.</p>
+        <div data-reveal class="pz-hero-actions">
+          <button class="pz-btn pz-btn--primary pz-btn--lg" data-scroll="builder">START BUILDING</button>
+          <button class="pz-btn pz-btn--outline pz-btn--lg" data-scroll="combos">SEE HOUSE PIES</button>
+        </div>
+        <div data-reveal class="pz-hero-stats">
+          <div>
+            <div class="pz-stat-num">21</div>
+            <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">TOPPINGS</div>
+          </div>
+          <div>
+            <div class="pz-stat-num">90s</div>
+            <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">IN THE OVEN</div>
+          </div>
+          <div>
+            <div class="pz-stat-num">4km</div>
+            <div class="pz-eyebrow" style="color:var(--text-faint);margin-top:6px;">WE DELIVER</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pz-hero-art">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="assets/pizza-top-420.webp 420w, assets/pizza-top-760.webp 760w, assets/pizza-top.webp 1060w"
+            sizes="(max-width: 720px) 70vw, min(52vw, 760px)"
+          />
+          <img
+            src="assets/pizza-top-760.webp"
+            alt="Wood-fired pepperoni pizza from above"
+            class="pz-hero-pizza-img"
+            id="hero-pizza-img"
+            width="1060"
+            height="1060"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="pz-parallax" id="ing-a" data-rate="0.42" style="left:-1%;top:12%;width:clamp(48px,5vw,84px);height:clamp(48px,5vw,84px);border-radius:50%;background:var(--tomato-700);box-shadow:var(--shadow-md);"></div>
+        <div class="pz-parallax" id="ing-b" data-rate="0.3" style="right:2%;top:6%;width:clamp(38px,4vw,66px);height:clamp(38px,4vw,66px);border-radius:0 68% 0 68%;background:var(--basil-600);"></div>
+        <div class="pz-parallax" id="ing-c" data-rate="0.2" style="left:5%;bottom:8%;width:clamp(34px,3.4vw,54px);height:clamp(34px,3.4vw,54px);border-radius:50%;border:6px solid var(--blossom-400);"></div>
+        <div class="pz-parallax" id="ing-d" data-rate="0.55" style="right:9%;bottom:14%;width:clamp(26px,2.4vw,40px);height:clamp(26px,2.4vw,40px);border-radius:50%;background:var(--char-900);"></div>
+      </div>
+    </div>
+
+    <div class="pz-hero-foot">
+      <div class="pz-eyebrow" style="color:var(--text-faint);">SCROLL TO BUILD</div>
+      <div class="pz-eyebrow" style="color:var(--text-faint);">OPEN 12:00 — 23:00</div>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="pz-marquee-strip" data-header-dark>
+    <div class="pz-marquee-track">
+      <div class="pz-marquee-row">
+        <span class="pz-marquee-word">72 HOUR DOUGH</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">480°C OVEN</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">90 SECONDS</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">21 TOPPINGS</span><span class="pz-marquee-dot"></span>
+      </div>
+      <div class="pz-marquee-row">
+        <span class="pz-marquee-word">72 HOUR DOUGH</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">480°C OVEN</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">90 SECONDS</span><span class="pz-marquee-dot"></span>
+        <span class="pz-marquee-word">21 TOPPINGS</span><span class="pz-marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="how" class="pz-how" data-header-dark>
+    <div class="pz-parallax" id="how-shape" data-rate="0.06" data-offset="900" style="left:-8vw;bottom:-12vh;width:34vw;height:34vw;background:rgba(255,251,244,.11);border-radius:var(--radius-blob);"></div>
+    <div class="pz-how-art" data-reveal-rise>
+      <div class="pz-how-art-shapes" aria-hidden="true">
+        <span class="pz-how-art-shape pz-how-art-shape--a"></span>
+        <span class="pz-how-art-shape pz-how-art-shape--b"></span>
+        <span class="pz-how-art-shape pz-how-art-shape--c"></span>
+      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="assets/person-slice-768.webp 768w, assets/person-slice-1080.webp 1080w, assets/person-slice.webp 1536w"
+          sizes="100vh"
+        />
+        <img
+          src="assets/person-slice-1080.webp"
+          alt="Guest laughing over a slice"
+          class="pz-how-people-img"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    <div class="pz-how-inner">
+      <div class="pz-how-copy">
+        <h2 data-reveal class="pz-how-title">THREE STEPS,<br />ONE PIZZA</h2>
+        <p data-reveal class="pz-how-text">No checkboxes. Drag what you want onto the dough and watch the price move with you.</p>
+      </div>
+      <div class="pz-how-steps">
+        <div data-reveal class="pz-step">
+          <span class="pz-eyebrow" style="color:var(--sun-200);">STEP 01</span>
+          <div class="pz-step-body">
+            <span class="pz-step-title">PICK YOUR BASE</span>
+            <span class="pz-step-desc">Size, crust, sauce, cheese. Four taps and the dough is yours.</span>
+          </div>
+        </div>
+        <div data-reveal class="pz-step">
+          <span class="pz-eyebrow" style="color:var(--sun-200);">STEP 02</span>
+          <div class="pz-step-body">
+            <span class="pz-step-title">DRAG THE TOPPINGS</span>
+            <span class="pz-step-desc">They land where you drop them, tilted like real food on a real pie.</span>
+          </div>
+        </div>
+        <div data-reveal class="pz-step">
+          <span class="pz-eyebrow" style="color:var(--sun-200);">STEP 03</span>
+          <div class="pz-step-body">
+            <span class="pz-step-title">PLACE THE ORDER</span>
+            <span class="pz-step-desc">Live price, no forms to wade through. Fired the moment you confirm.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BUILDER ===================== -->
+  <section id="builder" class="pz-builder">
+    <div class="pz-parallax" id="drift-a" data-rate="0.1" data-offset="1600" style="left:-6vw;top:12vh;width:14vw;height:14vw;background:var(--peach-200);border-radius:50%;"></div>
+    <div class="pz-parallax" id="drift-b" data-rate="0.07" data-offset="1900" style="right:-7vw;bottom:10vh;width:18vw;height:18vw;background:var(--blossom-100);border-radius:var(--radius-blob);"></div>
+
+    <div class="pz-builder-inner">
+      <div class="pz-builder-head">
+        <h2 data-reveal style="font-size:clamp(36px,min(7vw,9.5vh),128px);margin:0;">THE <span class="pz-script" style="font-size:clamp(36px,min(7vw,9.5vh),128px);display:inline-block;line-height:.7;margin-bottom:-.06em;">builder</span></h2>
+        <p data-reveal class="pz-builder-desc">Drag a topping onto the pie, or tap it and we will place it. Double-click anything on the pizza to take it off.</p>
+      </div>
+
+      <div class="pz-builder-grid">
+
+        <div data-reveal>
+          <div class="pz-card pz-card--white pz-card--radius-2xl pz-card--pad-lg pz-card--elev-sm pz-builder-card">
+            <div class="pz-builder-toprow">
+              <div>
+                <div class="pz-eyebrow pz-field-caption">SIZE</div>
+                <div class="pz-pill-row" id="size-pills">
+                  <button class="pz-pill" data-size="S">10 INCH</button>
+                  <button class="pz-pill" data-size="M">12 INCH</button>
+                  <button class="pz-pill" data-size="L">16 INCH</button>
+                </div>
+              </div>
+              <div>
+                <div class="pz-eyebrow pz-field-caption">CRUST</div>
+                <div class="pz-pill-row" id="crust-pills">
+                  <button class="pz-pill" data-crust="thin">THIN</button>
+                  <button class="pz-pill" data-crust="classic">CLASSIC</button>
+                  <button class="pz-pill" data-crust="stuffed">STUFFED</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pz-pizza-wrap">
+              <div id="pizza-canvas" class="pz-pizza-base">
+                <div id="sauce-layer" class="pz-sauce-layer"></div>
+                <div id="cheese-layer" class="pz-cheese-layer"></div>
+                <div id="placed-toppings"></div>
+                <div id="empty-msg" class="pz-empty-msg">
+                  <span class="pz-empty-title">NOTHING ON IT YET</span>
+                  <span class="pz-empty-sub">Drag a topping over and it lands where you drop it.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pz-slots-row">
+              <div class="pz-slots-track">
+                <div class="pz-slots-head">
+                  <span class="pz-eyebrow" style="color:var(--text-faint);">TOPPING SLOTS</span>
+                  <span id="slot-label" class="pz-mono">0/12</span>
+                </div>
+                <div class="pz-slots-bar"><div id="slot-fill" class="pz-slots-fill"></div></div>
+              </div>
+              <button class="pz-btn pz-btn--ghost pz-btn--sm" id="clear-pizza-btn">CLEAR PIZZA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pz-builder-side">
+          <div data-reveal>
+            <div class="pz-card pz-card--peach pz-card--radius-xl pz-card--pad-md pz-card--elev-xs pz-tray-card">
+              <div class="pz-pill-row pz-tray-tabs" id="tab-pills">
+                <button class="pz-pill" data-tab="Sauces">SAUCES</button>
+                <button class="pz-pill" data-tab="Cheeses">CHEESES</button>
+                <button class="pz-pill" data-tab="Meats">MEATS</button>
+                <button class="pz-pill" data-tab="Veggies">VEGGIES</button>
+                <button class="pz-pill" data-tab="Extras">EXTRAS</button>
+              </div>
+              <div id="tray-grid" class="pz-tray-grid"></div>
+              <div class="pz-tray-note">Sauce and cheese swap the base layer. Everything else scatters where you drop it.</div>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <div class="pz-card pz-card--white pz-card--radius-xl pz-card--pad-md pz-card--elev-sm">
+              <h3 style="font-size:var(--text-h2);margin-bottom:16px;">YOUR ORDER</h3>
+              <div id="summary-lines" class="pz-summary-lines"></div>
+              <div class="pz-hr"></div>
+              <div class="pz-total-row">
+                <span class="pz-eyebrow" style="color:var(--text-faint);">TOTAL</span>
+                <span id="total-label" class="pz-total-amount">€0</span>
+              </div>
+              <div style="margin-top:18px;">
+                <button class="pz-btn pz-btn--primary pz-btn--lg pz-btn--full" id="review-btn">REVIEW YOUR PIZZA</button>
+              </div>
+              <div class="pz-prep-note">READY IN <span id="prep-time">11</span> MIN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOUSE PIES ===================== -->
+  <section id="combos" class="pz-combos">
+    <div class="pz-parallax" id="combos-shape" data-rate="0.09" data-offset="2700" style="right:-10vw;top:6vh;width:30vw;height:30vw;background:var(--peach-100);border-radius:var(--radius-blob);"></div>
+    <div class="pz-combos-art" data-reveal-rise>
+      <div class="pz-combos-art-shapes" aria-hidden="true">
+        <span class="pz-combos-art-shape pz-combos-art-shape--a"></span>
+        <span class="pz-combos-art-shape pz-combos-art-shape--b"></span>
+        <span class="pz-combos-art-shape pz-combos-art-shape--c"></span>
+      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="assets/person-reach-768.webp 768w, assets/person-reach-1080.webp 1080w, assets/person-reach.webp 1536w"
+          sizes="100vh"
+        />
+        <img
+          src="assets/person-reach-1080.webp"
+          alt="Guest handing over a slice"
+          class="pz-combos-people-img"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    <div class="pz-combos-inner">
+      <h2 data-reveal style="font-size:clamp(36px,min(6.6vw,9vh),116px);margin:0 0 12px;">HOUSE PIES</h2>
+      <p data-reveal class="pz-combos-text">One tap loads it onto the canvas. Change anything you like from there.</p>
+      <div class="pz-preset-list" id="preset-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEWS ===================== -->
+  <section id="reviews" class="pz-reviews" data-header-dark>
+    <div class="pz-reviews-inner">
+      <h2 data-reveal class="pz-reviews-title">GUEST LOVE <span class="pz-reviews-heart" aria-hidden="true">♥</span></h2>
+      <div class="pz-reviews-grid">
+        <article data-reveal class="pz-card pz-card--pink pz-card--radius-xl pz-card--pad-md pz-card--elev-xs pz-review-card">
+          <span class="pz-review-quote" aria-hidden="true">“</span>
+          <p class="pz-review-text">Dragged extra basil on at midnight. Still blistered and hot in fourteen minutes — exactly how I built it.</p>
+          <div class="pz-review-author">
+            <div class="pz-review-avatar" aria-hidden="true">MR</div>
+            <div>
+              <div class="pz-review-name">Marco R.</div>
+              <div class="pz-review-role">Regular · since 2023</div>
+            </div>
+          </div>
+        </article>
+        <article data-reveal class="pz-card pz-card--pink pz-card--radius-xl pz-card--pad-md pz-card--elev-xs pz-review-card">
+          <span class="pz-review-quote" aria-hidden="true">“</span>
+          <p class="pz-review-text">The builder is stupid simple. My Diavola landed with every topping where I dropped it. Price moved with me the whole way.</p>
+          <div class="pz-review-author">
+            <div class="pz-review-avatar" aria-hidden="true">GT</div>
+            <div>
+              <div class="pz-review-name">Giulia T.</div>
+              <div class="pz-review-role">Via Roma local</div>
+            </div>
+          </div>
+        </article>
+        <article data-reveal class="pz-card pz-card--pink pz-card--radius-xl pz-card--pad-md pz-card--elev-xs pz-review-card">
+          <span class="pz-review-quote" aria-hidden="true">“</span>
+          <p class="pz-review-text">Stuffed crust changed my life. One tap loads the house Margherita and I tweak from there. Pickup ready right on time.</p>
+          <div class="pz-review-author">
+            <div class="pz-review-avatar" aria-hidden="true">LB</div>
+            <div>
+              <div class="pz-review-name">Luca B.</div>
+              <div class="pz-review-role">Delivery inside 4 km</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="pz-footer">
+    <div class="pz-footer-wrap">
+      <div class="pz-footer-shell">
+        <div class="pz-parallax pz-footer-deco" id="footer-shape" data-rate="0.05" data-offset="3500" aria-hidden="true"></div>
+        <div class="pz-footer-grid">
+          <div class="pz-footer-main">
+            <h2 data-reveal class="pz-footer-title">GET ONE<br /><span class="pz-script pz-footer-script">in the oven</span></h2>
+            <div data-reveal class="pz-footer-meta">
+              <a href="mailto:hello@pizzalio.it" class="pz-footer-meta-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                hello@pizzalio.it
+              </a>
+              <a href="#" class="pz-footer-meta-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                @pizzalio
+              </a>
+              <span class="pz-footer-meta-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                Delivery · 4 km
+              </span>
+            </div>
+          </div>
+          <div class="pz-footer-badge" data-reveal aria-hidden="true">
+            <svg class="pz-footer-sun" width="72" height="72" viewBox="0 0 72 72" fill="none">
+              <circle cx="36" cy="36" r="14" stroke="var(--cream-050)" stroke-width="2.2"/>
+              <path d="M36 8v8M36 56v8M8 36h8M56 36h8M16 16l6 6M50 50l6 6M16 56l6-6M50 22l6-6" stroke="var(--cream-050)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M28 40c2 4 6 6 8 6s6-2 8-6" stroke="var(--cream-050)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="30" cy="32" r="1.8" fill="var(--cream-050)"/>
+              <circle cx="42" cy="32" r="1.8" fill="var(--cream-050)"/>
+            </svg>
+          </div>
+          <div data-reveal class="pz-footer-cta">
+            <h3 class="pz-footer-cta-title">HUNGRY RIGHT NOW?</h3>
+            <p class="pz-footer-cta-text">Build your pie or load a house favourite. Fired at 480°C in ninety seconds.</p>
+            <button class="pz-btn pz-btn--primary pz-btn--lg pz-footer-cta-btn" data-scroll="builder">
+              ORDER NOW
+              <span class="pz-footer-cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="pz-footer-art" data-reveal-rise>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/friends-group-768.webp 768w, assets/friends-group-1080.webp 1080w, assets/friends-group.webp 1536w"
+              sizes="100vw"
+            />
+            <img
+              src="assets/friends-group-1080.webp"
+              alt="Four friends sharing a pizza"
+              class="pz-footer-people-img"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="pz-footer-bottom">
+          <span>Via Roma 14 · Open 12:00 — 23:00 · Closed Mondays</span>
+          <div class="pz-footer-bottom-links">
+            <a href="#builder">Order online</a>
+            <a href="#combos">House pies</a>
+            <a href="#">Instagram</a>
+            <a href="tel:+390550195588">+39 055 019 5588</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== CUSTOM CURSOR ===================== -->
+<div id="cursor-ring" class="pz-cursor-ring"></div>
+<div id="cursor-dot" class="pz-cursor-dot"></div>
+
+<!-- ===================== DRAG GHOST ===================== -->
+<div id="drag-ghost" class="pz-drag-ghost" hidden></div>
+
+<!-- ===================== REVIEW MODAL ===================== -->
+<div id="review-modal" class="pz-modal-overlay" hidden>
+  <div class="pz-modal pz-review-modal">
+    <div class="pz-review-head">
+      <div>
+        <h3 style="font-size:clamp(28px,3.4vw,46px);">REVIEW YOUR PIZZA</h3>
+        <div id="config-label" class="pz-config-label"></div>
+      </div>
+      <button class="pz-btn pz-btn--outline pz-btn--sm" id="edit-btn">EDIT</button>
+    </div>
+    <div class="pz-review-body">
+      <div id="review-snapshot" class="pz-snapshot-base"></div>
+      <div class="pz-review-form">
+        <div id="review-lines" class="pz-summary-lines"></div>
+        <div class="pz-hr"></div>
+        <div class="pz-total-row" style="margin-bottom:20px;">
+          <span class="pz-eyebrow" style="color:var(--text-faint);white-space:nowrap;">TOTAL · <span id="review-prep">11</span> MIN</span>
+          <span id="review-total" class="pz-total-amount">€0</span>
+        </div>
+        <div class="pz-form-grid">
+          <div class="pz-field">
+            <label class="pz-field-label" for="form-name">NAME</label>
+            <input class="pz-input" id="form-name" placeholder="Who is it for" />
+          </div>
+          <div class="pz-field">
+            <label class="pz-field-label" for="form-phone">PHONE</label>
+            <input class="pz-input" id="form-phone" placeholder="For the driver" />
+          </div>
+        </div>
+        <div class="pz-pill-row" id="mode-pills" style="margin-top:16px;">
+          <button class="pz-pill" data-mode="Delivery" style="flex:1;text-align:center;">DELIVERY</button>
+          <button class="pz-pill" data-mode="Pickup" style="flex:1;text-align:center;">PICKUP</button>
+        </div>
+        <div style="margin-top:20px;">
+          <button class="pz-btn pz-btn--primary pz-btn--lg pz-btn--full" id="place-order-btn">PLACE ORDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUCCESS MODAL ===================== -->
+<div id="success-modal" class="pz-modal-overlay" hidden>
+  <div class="pz-modal pz-success-modal">
+    <div class="pz-success-check">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cream-050)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h3 style="font-size:clamp(28px,3.4vw,46px);">INTO THE OVEN</h3>
+    <p id="order-message" class="pz-success-message"></p>
+    <div class="pz-order-chip">
+      <span id="order-number" class="pz-mono"></span>
+      <span id="order-config" class="pz-order-config"></span>
+      <span id="order-total" class="pz-order-total"></span>
+    </div>
+    <div style="margin-top:22px;">
+      <button class="pz-btn pz-btn--secondary pz-btn--lg pz-btn--full" id="start-new-btn">START A NEW PIZZA</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

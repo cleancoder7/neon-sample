@@ -1,0 +1,1 @@
+:host{display:inline-block}button{background:#fff;border:1px solid #f0dcc6;border-radius:999px;color:#4a322b;cursor:pointer;font:800 11px/1 var(--neon-font-body,Arial,sans-serif);letter-spacing:.1em;padding:11px 15px;text-transform:uppercase;transition:.16s ease}button.active{background:#ee3b0c;border-color:#ee3b0c;color:white}

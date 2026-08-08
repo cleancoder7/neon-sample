@@ -1,0 +1,31 @@
+:root{
+  /* Display — Archivo at wght 900, slightly condensed, tight, ALL CAPS */
+  --display-stretch:92%;
+  --display-weight:900;
+  --display-tracking:-0.015em;
+  --display-leading:0.88;
+
+  --text-hero:88px;
+  --text-d1:64px;
+  --text-d2:46px;
+  --text-d3:34px;
+  --text-h1:28px;
+  --text-h2:22px;
+  --text-h3:18px;
+  --text-body-lg:17px;
+  --text-body-md:15px;
+  --text-body-sm:13.5px;
+  --text-label:12px;
+  --text-micro:11px;
+
+  --leading-tight:1.1;
+  --leading-snug:1.35;
+  --leading-body:1.55;
+
+  --tracking-label:0.12em;
+  --tracking-eyebrow:0.18em;
+
+  --weight-body:400;
+  --weight-body-strong:700;
+  --weight-label:800;
+}
