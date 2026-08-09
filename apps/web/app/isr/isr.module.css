@@ -1,0 +1,23 @@
+.banner {
+  align-items: center;
+  background: #ee3b0c;
+  color: #fdf4e7;
+  display: flex;
+  font: 800 12px/1.4 Arial, sans-serif;
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  z-index: 3;
+}
+
+.banner strong {
+  text-transform: uppercase;
+}
+
+.banner time {
+  font-weight: 400;
+  opacity: 0.85;
+}
