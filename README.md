@@ -1,159 +1,60 @@
-# Turborepo starter
+# Pizzalio
 
-This Turborepo starter is maintained by the Turborepo core team.
+A Turborepo/pnpm monorepo that pairs a [Stencil](https://stenciljs.com/) web-component design system with a Next.js 16 app, used as a lab for comparing rendering strategies (SSR, client-side, ISR) for the same UI.
 
-## Using this example
+## What's inside
 
-Run the following command:
+### Apps
 
-```sh
-npx create-turbo@latest
+- **`apps/web`** — the Pizzalio pizza-builder demo. The same page is rendered four different ways so you can compare them side by side:
+  - `/` — server-rendered on every request (`export const dynamic = 'force-dynamic'`)
+  - `/client` — rendered entirely client-side, no server component tree
+  - `/isr` — Incremental Static Regeneration: nothing is prerendered at build time (`generateStaticParams` returns `[]`); the first request generates and caches the page, subsequent requests are served from cache and revalidated in the background every hour
+  - `/design-system` — a showcase of the generated `@repo/neon-react` component API
+- **`apps/docs`** — a near-identical `create-turbo` Next.js scaffold, kept as a second consumer of `@repo/ui`. Runs on port 3001.
+
+### Packages
+
+- **`packages/neon-components`** — the design system itself, a standalone [Stencil](https://stenciljs.com/) web-component library (namespace `neon-components`: `neon-button`, `neon-card`, `neon-pizza`, `neon-pizza-builder`, `neon-topping-tray`, etc). It's its own separate git repository nested inside this workspace — not tracked by the root repo's git history.
+- **`packages/neon-react`** (`@repo/neon-react`) — typed React bindings generated from `neon-components` via `@stencil/react-output-target`, with separate `/client` and `/server` entry points per component (the server entries support SSR via a Stencil hydrate module and declarative Shadow DOM).
+- **`packages/ui`** (`@repo/ui`) — a stub shared React component library consumed straight from source, no build step.
+- **`packages/eslint-config`**, **`packages/typescript-config`** — shared lint/tsconfig presets used across the workspace via `workspace:*`.
+
+Each package/app is 100% TypeScript.
+
+## Commands
+
+Run from the repo root unless noted. Turborepo fans these out per-package via `turbo.json`.
+
+```bash
+pnpm install          # install all workspace deps
+pnpm build             # turbo run build (all apps/packages)
+pnpm dev               # turbo run dev (all apps/packages, persistent)
+pnpm lint              # turbo run lint
+pnpm check-types       # turbo run check-types (tsc --noEmit)
+pnpm format            # prettier --write "**/*.{ts,tsx,md}"
 ```
 
-## What's inside?
+Scope to a single app/package with `--filter`:
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+turbo dev --filter=web      # Pizzalio app on :3000
+turbo dev --filter=docs     # docs app on :3001
+turbo build --filter=web
+turbo lint --filter=@repo/ui
 ```
 
-Without global `turbo`, use your package manager:
+`packages/neon-components` is a separate Stencil project with its own scripts — see [`CLAUDE.md`](CLAUDE.md) for details:
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
+```bash
+cd packages/neon-components
+npm start              # stencil build --dev --watch --serve
+npm run build           # stencil build (also regenerates @repo/neon-react bindings)
+npm test                # stencil-test --prod
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Useful links
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- [Turborepo docs](https://turborepo.dev/docs)
+- [Stencil docs](https://stenciljs.com/docs)
+- [Next.js docs](https://nextjs.org/docs)
